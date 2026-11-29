@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зоомаркет «Лапка» — Авторизація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- закріплена верхня панель -->
+        <div class="sticky-header-group">
+            <!-- верхня шапка -->
+            <header class="top-header">
+                <div class="header-inner">
+                    <a href="index.html" class="logo">
+                        <span class="logo-badge"><img src="img/icon.png" alt="Лапка"></span>
+                        <span>Зоомаркет «Лапка»</span>
+                    </a>
+
+                    <!-- пошук у шапці -->
+                    <form class="header-search" action="catalog.html" method="get">
+                        <input type="text" name="q" placeholder="Пошук зоотоварів...">
+                        <button type="submit" aria-label="Пошук">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- кнопка реєстрації -->
+                    <div class="header-actions">
+                        <a href="register.html" class="auth-btn">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <line x1="20" y1="8" x2="20" y2="14"></line>
+                                <line x1="23" y1="11" x2="17" y2="11"></line>
+                            </svg>
+                            <span>Реєстрація</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- меню навігації -->
+            <nav class="nav-wrapper">
+                <ul id="nav">
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li>
+                        <a href="category.html">
+                            <span>Категорії</span>
+                            <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul>
+                            <li><a href="category.html?pet=cats">Товари для котів</a></li>
+                            <li><a href="category.html?pet=dogs">Товари для собак</a></li>
+                            <li><a href="category.html?pet=small">Гризуни та птахи</a></li>
+                            <li><a href="category.html?pet=care">Догляд та гігієна</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="new.html">Новинки</a></li>
+                    <li><a href="sales.html">Акції</a></li>
+                    <li><a href="about.html">Про нас</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <main>
+            <div class="container">
+                <!-- форма авторизації -->
+                <div class="auth-wrapper">
+                    <h2>Приєднуйся до нас</h2>
+
+                    <form id="loginForm" action="catalog.html" onsubmit="return handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginInput">Логін</label>
+                            <input type="text" id="loginInput" class="form-control" placeholder="Введіть логін" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passwordInput">Пароль</label>
+                            <input type="password" id="passwordInput" class="form-control" placeholder="Введіть пароль" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Увійти</button>
+                    </form>
+
+                    <div class="auth-footer-link">
+                        Ще не маєте акаунту? <a href="register.html">Зареєструватися</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- підвал сайту -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <span>Зоомаркет «Лапка»</span>
+                <span>&copy; 2026 Борзаниця Олександр, ІТ-41</span>
+                <span>+38 (050) 407-06-24</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // перехід після входу
+        function handleLogin(event) {
+            event.preventDefault();
+            const login = document.getElementById('loginInput').value.trim().toLowerCase();
+
+            if (login === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'catalog.html';
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>

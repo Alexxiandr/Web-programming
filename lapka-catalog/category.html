@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зоомаркет «Лапка» – Категорії товарів</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- закріплена верхня панель -->
+        <div class="sticky-header-group">
+            <!-- верхня шапка -->
+            <header class="top-header">
+                <div class="header-inner">
+                    <a href="index.html" class="logo">
+                        <span class="logo-badge"><img src="img/icon.png" alt="Лапка"></span>
+                        <span>Зоомаркет «Лапка»</span>
+                    </a>
+
+                    <!-- пошук у шапці -->
+                    <form class="header-search" onsubmit="return applyAllFilters(event)">
+                        <input type="text" id="categorySearch" placeholder="Пошук у категорії..." oninput="applyAllFilters(event)">
+                        <button type="submit" aria-label="Пошук">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- кнопка входу -->
+                    <div class="header-actions">
+                        <a href="login.html" class="auth-btn">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Увійти</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- меню навігації -->
+            <nav class="nav-wrapper">
+                <ul id="nav">
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li>
+                        <a href="category.html" class="active-link">
+                            <span>Категорії</span>
+                            <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul>
+                            <li><a href="category.html?pet=cats" onclick="selectCategoryFilter('cats', 'Товари для котів', event)">Товари для котів</a></li>
+                            <li><a href="category.html?pet=dogs" onclick="selectCategoryFilter('dogs', 'Товари для собак', event)">Товари для собак</a></li>
+                            <li><a href="category.html?pet=small" onclick="selectCategoryFilter('small', 'Гризуни та птахи', event)">Гризуни та птахи</a></li>
+                            <li><a href="category.html?pet=care" onclick="selectCategoryFilter('care', 'Догляд та гігієна', event)">Догляд та гігієна</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="new.html">Новинки</a></li>
+                    <li><a href="sales.html">Акції</a></li>
+                    <li><a href="about.html">Про нас</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <main>
+            <div class="container">
+                <h2 id="categoryHeading" class="section-title">Усі категорії зоотоварів</h2>
+
+                <!-- кнопка розкриття фільтрів -->
+                <button type="button" class="filter-bar-btn" onclick="toggleFilterPanel()">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                    </svg>
+                    <span>Фільтри</span>
+                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+
+                <!-- панель фільтрів -->
+                <div id="filterPanel" class="filter-panel" style="display: none;">
+                    <div class="filter-groups">
+                        <div class="filter-group">
+                            <h4>Призначення</h4>
+                            <label class="filter-option">
+                                <input type="checkbox" name="pet" value="cats" onchange="applyAllFilters()">
+                                Товари для котів
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="pet" value="dogs" onchange="applyAllFilters()">
+                                Товари для собак
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="pet" value="small" onchange="applyAllFilters()">
+                                Гризуни та птахи
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="pet" value="care" onchange="applyAllFilters()">
+                                Догляд та гігієна
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Виробник</h4>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Brit Care" onchange="applyAllFilters()">
+                                Brit Care
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Optimeal" onchange="applyAllFilters()">
+                                Optimeal
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Trixie" onchange="applyAllFilters()">
+                                Trixie
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Collar" onchange="applyAllFilters()">
+                                Collar
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Природа" onchange="applyAllFilters()">
+                                Природа
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Тип товару</h4>
+                            <label class="filter-option">
+                                <input type="checkbox" name="type" value="food" onchange="applyAllFilters()">
+                                Корми та ласощі
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="type" value="accessories" onchange="applyAllFilters()">
+                                Амуніція та іграшки
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="type" value="hygiene" onchange="applyAllFilters()">
+                                Догляд та побут
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="button" class="auth-btn" style="background-color: #e8f5e9; color: #1b4332; border-color: #b7e4c7;" onclick="resetAllFilters()">Скинути фільтри</button>
+                        <button type="button" class="btn-accent" onclick="toggleFilterPanel()">Готово</button>
+                    </div>
+                </div>
+
+                <!-- картки товарів -->
+                <div id="categoryGrid" class="products-grid">
+                    <div class="product-card" data-pet="cats" data-brand="Brit Care" data-type="food" data-title="Сухий корм для котів з лососем 1.5 кг">
+                        <span class="badge-sale">%</span>
+                        <div>
+                            <div class="product-img-box">
+                                <img src="img/cat-food.jpg" alt="Сухий корм для котів">
+                            </div>
+                            <div class="product-category-label">Товари для котів • Brit Care</div>
+                            <div class="product-name">Сухий корм для котів з лососем 1.5 кг</div>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="price-current">415 грн</span>
+                                <span class="price-old">490 грн</span>
+                            </div>
+                            <div class="card-bottom-action">
+                                <button type="button" class="btn-view" onclick="openProductModal('Сухий корм для котів з лососем 1.5 кг', 'Товари для котів', 'Виробник: Brit Care • Вага: 1.5 кг • Склад: лосось та рис', '415 грн', 'img/cat-food.jpg')">
+                                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>Детальніше</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-pet="dogs" data-brand="Optimeal" data-type="food" data-title="М'ясні консерви для собак з індичкою 400 г">
+                        <span class="badge-sale">%</span>
+                        <div>
+                            <div class="product-img-box">
+                                <img src="img/dog-canned.jpg" alt="Консерви для собак">
+                            </div>
+                            <div class="product-category-label">Товари для собак • Optimeal</div>
+                            <div class="product-name">М'ясні консерви для собак з індичкою 400 г</div>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="price-current">85 грн</span>
+                                <span class="price-old">105 грн</span>
+                            </div>
+                            <div class="card-bottom-action">
+                                <button type="button" class="btn-view" onclick="openProductModal('М\'ясні консерви для собак з індичкою 400 г', 'Товари для собак', 'Виробник: Optimeal • Вага: 400 г • Без злаків та барвників', '85 грн', 'img/dog-canned.jpg')">
+                                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>Детальніше</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-pet="cats" data-brand="Trixie" data-type="accessories" data-title="Дряпка-дошка з гофрокартону">
+                        <span class="badge-sale">%</span>
+                        <div>
+                            <div class="product-img-box">
+                                <img src="img/cat-scratcher.jpg" alt="Дряпка-дошка">
+                            </div>
+                            <div class="product-category-label">Товари для котів • Trixie</div>
+                            <div class="product-name">Дряпка-дошка з гофрокартону</div>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="price-current">540 грн</span>
+                                <span class="price-old">650 грн</span>
+                            </div>
+                            <div class="card-bottom-action">
+                                <button type="button" class="btn-view" onclick="openProductModal('Дряпка-дошка з гофрокартону', 'Товари для котів', 'Виробник: Trixie • Розмір: 48x24 см • Матеріал: щільний гофрокартон', '540 грн', 'img/cat-scratcher.jpg')">
+                                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>Детальніше</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-pet="dogs" data-brand="Collar" data-type="accessories" data-title="М'який ортопедичний лежак для тварин">
+                        <span class="badge-new">NEW</span>
+                        <div>
+                            <div class="product-img-box">
+                                <img src="img/dog-bed.jpg" alt="Ортопедичний лежак">
+                            </div>
+                            <div class="product-category-label">Товари для собак • Collar</div>
+                            <div class="product-name">М'який ортопедичний лежак для тварин</div>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="price-current">890 грн</span>
+                            </div>
+                            <div class="card-bottom-action">
+                                <button type="button" class="btn-view" onclick="openProductModal('М\'який ортопедичний лежак для тварин', 'Товари для собак', 'Виробник: Collar • Розмір: 70x55 см • Знімний чохол на блискавці', '890 грн', 'img/dog-bed.jpg')">
+                                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>Детальніше</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-pet="small" data-brand="Природа" data-type="hygiene" data-title="Клітка для хвилястих папуг з аксесуарами">
+                        <span class="badge-new">NEW</span>
+                        <div>
+                            <div class="product-img-box">
+                                <img src="img/bird-cage.jpg" alt="Клітка для папуг">
+                            </div>
+                            <div class="product-category-label">Гризуни та птахи • Природа</div>
+                            <div class="product-name">Клітка для хвилястих папуг з аксесуарами</div>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="price-current">1150 грн</span>
+                            </div>
+                            <div class="card-bottom-action">
+                                <button type="button" class="btn-view" onclick="openProductModal('Клітка для хвилястих папуг з аксесуарами', 'Гризуни та птахи', 'Виробник: Природа • Розмір: 45x30x58 см • 2 годівниці та жердинки', '1150 грн', 'img/bird-cage.jpg')">
+                                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>Детальніше</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-pet="care" data-brand="Trixie" data-type="hygiene" data-title="Подвійна керамічна миска на підставці">
+                        <span class="badge-new">NEW</span>
+                        <div>
+                            <div class="product-img-box">
+                                <img src="img/double-bowl.jpg" alt="Подвійна миска">
+                            </div>
+                            <div class="product-category-label">Догляд та гігієна • Trixie</div>
+                            <div class="product-name">Подвійна керамічна миска на підставці</div>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="price-current">320 грн</span>
+                            </div>
+                            <div class="card-bottom-action">
+                                <button type="button" class="btn-view" onclick="openProductModal('Подвійна керамічна миска на підставці', 'Догляд та гігієна', 'Виробник: Trixie • Об\'єм: 2x350 мл • Матеріал: кераміка та бамбук', '320 грн', 'img/double-bowl.jpg')">
+                                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <span>Детальніше</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- підвал сайту -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <span>Зоомаркет «Лапка»</span>
+                <span>&copy; 2026 Борзаниця Олександр, ІТ-41</span>
+                <span>+38 (050) 407-06-24</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- модальне вікно товару -->
+    <div id="productModal" class="modal-overlay" onclick="closeProductModal(event)">
+        <div class="modal-window">
+            <div class="modal-header">
+                <span>Опис товару</span>
+                <button type="button" class="modal-close" aria-label="Закрити" onclick="document.getElementById('productModal').style.display='none'">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <h3 id="modalTitle"></h3>
+                    <p id="modalCategory"></p>
+                    <p id="modalSpecs"></p>
+                    <p><strong id="modalPrice"></strong></p>
+
+                    <div class="modal-contact">
+                        <h4>Зв'яжіться з нами</h4>
+                        <p>Зателефонуйте за номером +38 (050) 407-06-24, щоб отримати консультацію.</p>
+                    </div>
+                </div>
+                <div class="modal-photo">
+                    <img id="modalImg" src="" alt="Фото товару">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        //панель фільтрів
+        function toggleFilterPanel() {
+            const panel = document.getElementById('filterPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        //вибір категорії
+        function selectCategoryFilter(petCode, titleText, event) {
+            if (event) event.preventDefault();
+            document.getElementById('categoryHeading').textContent = titleText;
+            document.querySelectorAll('input[name="pet"]').forEach(cb => {
+                cb.checked = (cb.value === petCode);
+            });
+            applyAllFilters();
+        }
+
+        //фільтрація та пошук
+        function applyAllFilters(event) {
+            if (event) event.preventDefault();
+
+            const query = document.getElementById('categorySearch').value.toLowerCase().trim();
+            const checkedPets = Array.from(document.querySelectorAll('input[name="pet"]:checked')).map(el => el.value);
+            const checkedBrands = Array.from(document.querySelectorAll('input[name="brand"]:checked')).map(el => el.value);
+            const checkedTypes = Array.from(document.querySelectorAll('input[name="type"]:checked')).map(el => el.value);
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const title = card.dataset.title.toLowerCase();
+                const pet = card.dataset.pet;
+                const brand = card.dataset.brand;
+                const type = card.dataset.type;
+
+                const matchSearch = title.includes(query);
+                const matchPet = checkedPets.length === 0 || checkedPets.includes(pet);
+                const matchBrand = checkedBrands.length === 0 || checkedBrands.includes(brand);
+                const matchType = checkedTypes.length === 0 || checkedTypes.includes(type);
+
+                card.style.display = (matchSearch && matchPet && matchBrand && matchType) ? 'flex' : 'none';
+            });
+            return false;
+        }
+
+        //скидання фільтрів
+        function resetAllFilters() {
+            document.getElementById('categoryHeading').textContent = 'Усі категорії зоотоварів';
+            document.getElementById('categorySearch').value = '';
+            document.querySelectorAll('#filterPanel input[type="checkbox"]').forEach(cb => cb.checked = false);
+            applyAllFilters();
+        }
+
+        //модальне вікно
+        function openProductModal(title, category, specs, price, imgSrc) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalCategory').textContent = 'Категорія: ' + category;
+            document.getElementById('modalSpecs').textContent = specs;
+            document.getElementById('modalPrice').textContent = 'Ціна: ' + price;
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function closeProductModal(event) {
+            if (event.target.id === 'productModal') {
+                document.getElementById('productModal').style.display = 'none';
+            }
+        }
+
+        //параметр категорії
+        window.addEventListener('DOMContentLoaded', () => {
+            const petTitles = {
+                cats: 'Товари для котів',
+                dogs: 'Товари для собак',
+                small: 'Гризуни та птахи',
+                care: 'Догляд та гігієна'
+            };
+            const params = new URLSearchParams(window.location.search);
+            const petParam = params.get('pet');
+            if (petParam && petTitles[petParam]) {
+                selectCategoryFilter(petParam, petTitles[petParam]);
+            }
+        });
+    </script>
+</body>
+</html>

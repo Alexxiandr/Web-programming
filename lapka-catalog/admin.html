@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зоомаркет «Лапка» – Адміністративна панель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- закріплена верхня панель -->
+        <div class="sticky-header-group">
+            <!-- верхня шапка -->
+            <header class="top-header">
+                <div class="header-inner">
+                    <a href="index.html" class="logo">
+                        <span class="logo-badge"><img src="img/icon.png" alt="Лапка"></span>
+                        <span>Зоомаркет «Лапка»</span>
+                    </a>
+
+                    <div class="header-actions">
+                        <a href="catalog.html" class="auth-btn">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Каталог</span>
+                        </a>
+                        <a href="index.html" class="auth-btn">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span>Вийти</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <main>
+            <div class="container">
+                <h2 class="section-title">Адміністративна панель</h2>
+
+                <!-- вкладки панелі -->
+                <div class="admin-tabs">
+                    <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('info', this)">Інформація</button>
+                    <button type="button" class="admin-tab-btn" onclick="switchAdminTab('categories', this)">Створення категорій</button>
+                    <button type="button" class="admin-tab-btn" onclick="switchAdminTab('products', this)">Створення товару</button>
+                </div>
+
+                <!-- вкладка інформації -->
+                <div id="tab-info" class="admin-panel-card">
+                    <h3 style="color: #1b4332; margin-bottom: 16px;">Інформація</h3>
+                    <div class="admin-info-alert">
+                        <h4>Вітаємо на адмін-панелі!</h4>
+                        <p>Якщо ви перейшли на цю сторінку, то ви – адміністратор. Головна задача адміністратора – додавати, редагувати та видаляти категорії і зоотовари.</p>
+                        <p>Для того щоб додати або видалити категорію – перейдіть на вкладку <a href="#" style="color: #2d6a4f; font-weight: 700; text-decoration: underline;" onclick="switchAdminTab('categories', document.querySelectorAll('.admin-tab-btn')[1]); return false;">Створення категорій</a>.</p>
+                        <p>Для того щоб додати або видалити товар – перейдіть на вкладку <a href="#" style="color: #2d6a4f; font-weight: 700; text-decoration: underline;" onclick="switchAdminTab('products', document.querySelectorAll('.admin-tab-btn')[2]); return false;">Створення товарів</a>.</p>
+                    </div>
+                </div>
+
+                <!-- вкладка категорій -->
+                <div id="tab-categories" class="admin-panel-card" style="display: none;">
+                    <h3 style="color: #1b4332; margin-bottom: 18px;">Категорії</h3>
+
+                    <!-- форма додавання категорії -->
+                    <form class="admin-form-centered" onsubmit="return addCategoryRow(event)">
+                        <div class="form-group">
+                            <label for="newCategoryName">Додати категорію:</label>
+                            <input type="text" id="newCategoryName" class="form-control" placeholder="Введіть назву категорії..." required>
+                        </div>
+                        <button type="submit" class="btn-primary">Додати</button>
+                    </form>
+
+                    <!-- таблиця категорій -->
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ім'я категорії</th>
+                                    <th>Редагування</th>
+                                    <th>Видалення</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTableBody">
+                                <tr>
+                                    <td>1</td>
+                                    <td>Товари для котів</td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" onclick="editCategoryRow(this)" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Товари для собак</td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" onclick="editCategoryRow(this)" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Гризуни та птахи</td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" onclick="editCategoryRow(this)" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Догляд та гігієна</td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" onclick="editCategoryRow(this)" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- вкладка товарів -->
+                <div id="tab-products" class="admin-panel-card" style="display: none;">
+                    <h3 style="color: #1b4332; margin-bottom: 18px;">Товар</h3>
+
+                    <!-- форма додавання товару -->
+                    <form class="admin-form-centered" onsubmit="return addProductRow(event)">
+                        <div class="form-group">
+                            <label for="prodName">Додати ім'я:</label>
+                            <input type="text" id="prodName" class="form-control" placeholder="Введіть назву товару..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodDesc">Додати опис:</label>
+                            <input type="text" id="prodDesc" class="form-control" placeholder="Введіть характеристики..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodBrand">Додати виробника:</label>
+                            <input type="text" id="prodBrand" class="form-control" placeholder="Введіть виробника..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodCat">Додати категорію:</label>
+                            <select id="prodCat" class="form-control" required>
+                                <option value="">Оберіть категорію</option>
+                                <option value="Товари для котів">Товари для котів</option>
+                                <option value="Товари для собак">Товари для собак</option>
+                                <option value="Гризуни та птахи">Гризуни та птахи</option>
+                                <option value="Догляд та гігієна">Догляд та гігієна</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodType">Додати тип товару:</label>
+                            <select id="prodType" class="form-control" required>
+                                <option value="">Оберіть тип</option>
+                                <option value="Корми та ласощі">Корми та ласощі</option>
+                                <option value="Амуніція та іграшки">Амуніція та іграшки</option>
+                                <option value="Догляд та побут">Догляд та побут</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodPrice">Ціна (грн):</label>
+                            <input type="number" id="prodPrice" class="form-control" placeholder="Введіть ціну..." min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodFile">Додати файл з зображенням:</label>
+                            <input type="file" id="prodFile" class="form-control" accept="image/*">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodSale">Акційний товар:</label>
+                            <select id="prodSale" class="form-control" required>
+                                <option value="0">Ні (0)</option>
+                                <option value="1">Так (1)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Додати товар</button>
+                    </form>
+
+                    <!-- таблиця товарів -->
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ім'я товару</th>
+                                    <th>Опис</th>
+                                    <th>Категорія</th>
+                                    <th>Тип</th>
+                                    <th>Виробник</th>
+                                    <th>Ціна</th>
+                                    <th>Акція</th>
+                                    <th>Зображення</th>
+                                    <th>Редагування</th>
+                                    <th>Видалення</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <tr>
+                                    <td>1</td>
+                                    <td>Сухий корм для котів з лососем 1.5 кг</td>
+                                    <td>Вага: 1.5 кг • Склад: лосось та рис</td>
+                                    <td>Товари для котів</td>
+                                    <td>Корми та ласощі</td>
+                                    <td>Brit Care</td>
+                                    <td>415 грн</td>
+                                    <td>1</td>
+                                    <td><img src="img/cat-food.jpg" alt="Корм" class="admin-thumb"></td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>М'ясні консерви для собак з індичкою 400 г</td>
+                                    <td>Вага: 400 г • Без злаків та барвників</td>
+                                    <td>Товари для собак</td>
+                                    <td>Корми та ласощі</td>
+                                    <td>Optimeal</td>
+                                    <td>85 грн</td>
+                                    <td>1</td>
+                                    <td><img src="img/dog-canned.jpg" alt="Консерви" class="admin-thumb"></td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Дряпка-дошка з гофрокартону</td>
+                                    <td>Розмір: 48x24 см • Щільний гофрокартон</td>
+                                    <td>Товари для котів</td>
+                                    <td>Амуніція та іграшки</td>
+                                    <td>Trixie</td>
+                                    <td>540 грн</td>
+                                    <td>1</td>
+                                    <td><img src="img/cat-scratcher.jpg" alt="Дряпка" class="admin-thumb"></td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>М'який ортопедичний лежак для тварин</td>
+                                    <td>Розмір: 70x55 см • Знімний чохол</td>
+                                    <td>Товари для собак</td>
+                                    <td>Амуніція та іграшки</td>
+                                    <td>Collar</td>
+                                    <td>890 грн</td>
+                                    <td>0</td>
+                                    <td><img src="img/dog-bed.jpg" alt="Лежак" class="admin-thumb"></td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Клітка для хвилястих папуг з аксесуарами</td>
+                                    <td>Розмір: 45x30x58 см • 2 годівниці</td>
+                                    <td>Гризуни та птахи</td>
+                                    <td>Догляд та побут</td>
+                                    <td>Природа</td>
+                                    <td>1150 грн</td>
+                                    <td>0</td>
+                                    <td><img src="img/bird-cage.jpg" alt="Клітка" class="admin-thumb"></td>
+                                    <td>
+                                        <button type="button" class="btn-icon edit" aria-label="Редагувати">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- підвал сайту -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <span>Зоомаркет «Лапка»</span>
+                <span>&copy; 2026 Борзаниця Олександр, ІТ-41</span>
+                <span>+38 (050) 407-06-24</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const editIconSvg = `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`;
+        const deleteIconSvg = `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
+
+        //перемикання вкладок
+        function switchAdminTab(tabName, btnElement) {
+            document.getElementById('tab-info').style.display = 'none';
+            document.getElementById('tab-categories').style.display = 'none';
+            document.getElementById('tab-products').style.display = 'none';
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-' + tabName).style.display = 'block';
+            if (btnElement) btnElement.classList.add('active');
+        }
+
+        //додавання категорії
+        function addCategoryRow(event) {
+            event.preventDefault();
+            const input = document.getElementById('newCategoryName');
+            const name = input.value.trim();
+            if (!name) return false;
+
+            const tbody = document.getElementById('categoriesTableBody');
+            const nextId = tbody.rows.length + 1;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${nextId}</td>
+                <td>${name}</td>
+                <td><button type="button" class="btn-icon edit" onclick="editCategoryRow(this)" aria-label="Редагувати">${editIconSvg}</button></td>
+                <td><button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">${deleteIconSvg}</button></td>
+            `;
+            tbody.appendChild(tr);
+            input.value = '';
+            return false;
+        }
+
+        //редагування категорії
+        function editCategoryRow(btn) {
+            const row = btn.closest('tr');
+            const nameCell = row.cells[1];
+            const updated = prompt('Нова назва категорії:', nameCell.textContent);
+            if (updated && updated.trim()) {
+                nameCell.textContent = updated.trim();
+            }
+        }
+
+        //видалення рядка
+        function deleteTableRow(btn) {
+            btn.closest('tr').remove();
+        }
+
+        //додавання товару
+        function addProductRow(event) {
+            event.preventDefault();
+            const tbody = document.getElementById('productsTableBody');
+            const nextId = tbody.rows.length + 1;
+
+            const name = document.getElementById('prodName').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
+            const brand = document.getElementById('prodBrand').value.trim();
+            const cat = document.getElementById('prodCat').value;
+            const type = document.getElementById('prodType').value;
+            const price = document.getElementById('prodPrice').value;
+            const sale = document.getElementById('prodSale').value;
+            const fileInput = document.getElementById('prodFile');
+
+            const insertRow = (imgSrc) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${nextId}</td>
+                    <td>${name}</td>
+                    <td>${desc}</td>
+                    <td>${cat}</td>
+                    <td>${type}</td>
+                    <td>${brand}</td>
+                    <td>${price} грн</td>
+                    <td>${sale}</td>
+                    <td><img src="${imgSrc}" alt="${name}" class="admin-thumb"></td>
+                    <td><button type="button" class="btn-icon edit" aria-label="Редагувати">${editIconSvg}</button></td>
+                    <td><button type="button" class="btn-icon delete" onclick="deleteTableRow(this)" aria-label="Видалити">${deleteIconSvg}</button></td>
+                `;
+                tbody.appendChild(tr);
+                event.target.reset();
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => insertRow(e.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                insertRow('img/cat-food.jpg');
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>
